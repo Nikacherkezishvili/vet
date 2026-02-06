@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mariam Nadirashvili | Veterinarian Portfolio</title>
+  <style>
+    :root{
+      --bg: #f6f9fc;
+      --card: rgba(255,255,255,0.9);
+      --border: rgba(30, 41, 59, 0.12);
+      --text: #0f172a;
+      --muted: rgba(15, 23, 42, 0.72);
+      --brand: #3b82f6;
+      --brand2:#22c55e;
+      --shadow: 0 18px 40px rgba(2,6,23,0.08);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(900px 500px at 18% 10%, rgba(59,130,246,0.16), transparent 60%),
+        radial-gradient(800px 500px at 90% 20%, rgba(34,197,94,0.14), transparent 55%),
+        radial-gradient(900px 600px at 40% 100%, rgba(99,102,241,0.10), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      min-height:100vh;
+    }
+
+    /* Layout */
+    .container{
+      width:min(1120px, 92vw);
+      margin: 0 auto;
+      padding: 34px 0 70px;
+    }
+
+    /* Top header */
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 18px 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(34,197,94,0.9));
+      box-shadow: 0 14px 24px rgba(59,130,246,0.18);
+      color:white; font-weight:800;
+      letter-spacing:0.5px;
+    }
+    .title h1{
+      font-size: 18px;
+      line-height:1.2;
+      letter-spacing:0.2px;
+    }
+    .title p{
+      margin-top:4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cta{
+      display:flex; gap:10px; align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.75);
+      color: var(--muted);
+      font-size: 13px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      user-select:none;
+    }
+    .pill:hover{
+      transform: translateY(-2px);
+      border-color: rgba(59,130,246,0.35);
+      box-shadow: 0 12px 24px rgba(2,6,23,0.06);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 26px;
+      padding: 34px 22px;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(500px 220px at 20% 0%, rgba(59,130,246,0.22), transparent 65%),
+                  radial-gradient(500px 220px at 80% 10%, rgba(34,197,94,0.18), transparent 65%);
+      pointer-events:none;
+      opacity:0.9;
+    }
+
+    .hero-inner{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items:center;
+    }
+
+    .hero h2{
+      font-size: clamp(28px, 3.2vw, 40px);
+      letter-spacing:-0.4px;
+      line-height:1.1;
+    }
+
+    .hero p{
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.6;
+      max-width: 62ch;
+    }
+
+    .hero-box{
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px dashed rgba(59,130,246,0.35);
+      background: rgba(255,255,255,0.6);
+    }
+
+    .hero-box .row{
+      display:flex; justify-content:space-between; gap:10px;
+      padding: 10px 10px;
+      border: 1px solid rgba(30,41,59,0.10);
+      background: rgba(255,255,255,0.75);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-box .row:last-child{ margin-bottom:0; }
+    .hero-box .row b{ color: var(--text); }
+
+    /* Info list section */
+    .section{
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .section-header{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom: 16px;
+      flex-wrap:wrap;
+    }
+
+    .section-header h3{
+      font-size: 20px;
+      letter-spacing:0.2px;
+    }
+
+    .section-header span{
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-card{
+      text-align:left;
+      padding: 16px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(30,41,59,0.14);
+      background: rgba(255,255,255,0.86);
+      box-shadow: 0 12px 28px rgba(2,6,23,0.06);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      position:relative;
+      overflow:hidden;
+      min-height: 116px;
+    }
+
+    .info-card::after{
+      content:"";
+      position:absolute;
+      right:-60px; top:-60px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle at 30% 30%, rgba(59,130,246,0.18), transparent 65%);
+      transform: rotate(25deg);
+      pointer-events:none;
+    }
+
+    .info-card:hover{
+      transform: translateY(-6px);
+      border-color: rgba(59,130,246,0.35);
+      box-shadow: 0 18px 42px rgba(2,6,23,0.10);
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size: 12px;
+      color: rgba(15,23,42,0.72);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(30,41,59,0.12);
+      background: rgba(248,250,252,0.9);
+    }
+
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 18px rgba(59,130,246,0.18);
+    }
+
+    .info-card h4{
+      margin-top: 12px;
+      font-size: 15px;
+      letter-spacing:0.1px;
+    }
+
+    .info-card p{
+      margin-top: 8px;
+      font-size: 13px;
+      line-height:1.55;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact{
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .field{
+      text-align:left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(30,41,59,0.14);
+      background: rgba(255,255,255,0.86);
+    }
+
+    .field label{
+      display:block;
+      font-size: 12px;
+      color: rgba(15,23,42,0.70);
+      margin-bottom: 6px;
+    }
+
+    input, textarea{
+      width:100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    textarea{ min-height: 110px; resize: vertical; }
+
+    .full{ grid-column: 1 / -1; }
+
+    .send{
+      margin-top: 12px;
+      display:flex;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      border:0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor:pointer;
+      color:white;
+      background: linear-gradient(135deg, rgba(59,130,246,1), rgba(34,197,94,0.95));
+      box-shadow: 0 18px 34px rgba(59,130,246,0.18);
+      transition: transform .15s ease, filter .15s ease;
+      font-weight: 650;
+      letter-spacing:0.2px;
+    }
+    .btn:hover{ transform: translateY(-2px); filter: brightness(1.02); }
+    .btn:active{ transform: translateY(0px); }
+
+    /* Footer */
+    footer{
+      margin-top: 22px;
+      text-align:center;
+      color: rgba(15,23,42,0.55);
+      font-size: 13px;
+      padding: 14px 0 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-inner{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px){
+      .top{ flex-direction:column; align-items:flex-start; }
+      .cta{ justify-content:flex-start; }
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .hero-right{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  align-items:center;
+}
+
+.photo-frame{
+  width: 240px;
+  height: 300px;
+  border-radius: 22px;
+  padding: 6px;
+  background: linear-gradient(135deg, rgba(59,130,246,0.9), rgba(34,197,94,0.9));
+  box-shadow: 0 22px 44px rgba(59,130,246,0.25);
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  border-radius: 18px;
+  background: white;
+}
+
+/* მობილურზე ცენტრში გადმოიტანოს */
+@media (max-width: 900px){
+  .hero-right{
+    align-items: stretch;
+  }
+  .photo-frame{
+    margin: 0 auto;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="top">
+      <div class="brand">
+        <div class="logo">VN</div>
+        <div class="title">
+          <h1>Mariam Nadirashvili</h1>
+          <p>Veterinarian • Animal Care & Clinic Portfolio</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <div class="pill">📍 Tbilisi, Georgia</div>
+        <div class="pill">🕒 Mon–Sat • 10:00–19:00</div>
+        <div class="pill">📞 +995 5XX XXX XXX</div>
+      </div>
+    </header>
+
+    <section class="hero">
+    <div class="hero-inner">
+  <div>
+    <h2>Compassionate Care.<br/>Modern Veterinary Practice.</h2>
+    <p>
+      I help pets feel safe and healthy with evidence-based treatment, prevention plans, and gentle communication.
+      This portfolio presents my services, specialties, and clinic workflow — designed for trust, clarity, and comfort.
+    </p>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-frame">
+      <img src="vet.jpg" alt="Mariam Nadirashvili">
+    </div>
+
+    <div class="hero-box">
+      <div class="row"><span>Special Focus</span><b>Preventive Care</b></div>
+      <div class="row"><span>Consultations</span><b>In-Clinic / Online</b></div>
+      <div class="row"><span>Emergency</span><b>Fast Response</b></div>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <section class="section" id="info">
+      <div class="section-header">
+        <div>
+          <h3>Information & Services List</h3>
+          <span>Large list, neatly organized in bordered cards.</span>
+        </div>
+        <span>Updated • 2026</span>
+      </div>
+
+      <div class="grid">
+        <!-- 1 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Primary Care</span>
+          <h4>General Checkups</h4>
+          <p>Full body examination, weight tracking, nutrition notes, and personalized care plan for your pet.</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Prevention</span>
+          <h4>Vaccination Programs</h4>
+          <p>Age-based vaccine schedule with reminders, documentation, and travel-ready certificates.</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Parasites</span>
+          <h4>Flea & Tick Protection</h4>
+          <p>Safe prevention plans for different breeds, weight ranges, and seasonal risk periods.</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Diagnostics</span>
+          <h4>Basic Lab Screening</h4>
+          <p>Blood tests, infection screening, and monitoring for chronic conditions when needed.</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Imaging</span>
+          <h4>Ultrasound Support</h4>
+          <p>Abdominal checks, pregnancy monitoring, and internal organ assessment with clear explanations.</p>
+        </div>
+
+        <!-- 6 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Dentistry</span>
+          <h4>Dental Care</h4>
+          <p>Oral checkups, plaque prevention guidance, and gentle dental cleaning preparation.</p>
+        </div>
+
+        <!-- 7 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Surgery</span>
+          <h4>Minor Surgery</h4>
+          <p>Safe anesthesia protocols, post-op monitoring, and recovery guidance for owners.</p>
+        </div>
+
+        <!-- 8 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Emergency</span>
+          <h4>Urgent Case Triage</h4>
+          <p>Fast assessment for injuries, sudden weakness, poisoning suspicion, and breathing issues.</p>
+        </div>
+
+        <!-- 9 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Nutrition</span>
+          <h4>Diet Plans</h4>
+          <p>Nutrition strategy for puppies/kittens, adult pets, allergies, and weight control.</p>
+        </div>
+
+        <!-- 10 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Behavior</span>
+          <h4>Behavior Consultation</h4>
+          <p>Stress reduction, training basics, and advice for separation anxiety & aggression management.</p>
+        </div>
+
+        <!-- 11 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Chronic Care</span>
+          <h4>Long-Term Monitoring</h4>
+          <p>Follow-ups for diabetes, kidney issues, skin conditions, and medication tracking.</p>
+        </div>
+
+        <!-- 12 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Grooming</span>
+          <h4>Skin & Coat Health</h4>
+          <p>Dermatitis checks, allergy notes, shampoo selection, and coat-care recommendations.</p>
+        </div>
+
+        <!-- 13 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> New Pets</span>
+          <h4>First Visit Pack</h4>
+          <p>New owner guide: vaccines, nutrition, safe home setup, and health timeline.</p>
+        </div>
+
+        <!-- 14 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Travel</span>
+          <h4>Pet Travel Documents</h4>
+          <p>Health certificate preparation, microchip notes, and travel checklist for owners.</p>
+        </div>
+
+        <!-- 15 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Community</span>
+          <h4>Owner Education</h4>
+          <p>Simple explanations, printable guidelines, and prevention tips to keep pets healthier longer.</p>
+        </div>
+
+        <!-- 16 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Clinic Standards</span>
+          <h4>Hygiene & Safety</h4>
+          <p>Clean instruments, safe handling, calm environment, and step-by-step procedure transparency.</p>
+        </div>
+
+        <!-- 17 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Scheduling</span>
+          <h4>Appointment Workflow</h4>
+          <p>Quick booking, priority for urgent cases, and clear time windows for consultations.</p>
+        </div>
+
+        <!-- 18 -->
+        <div class="info-card">
+          <span class="tag"><span class="dot"></span> Follow-ups</span>
+          <h4>Aftercare Support</h4>
+          <p>Recovery checklists, medication instructions, and messaging support for post-visit questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-header">
+        <div>
+          <h3>Contact</h3>
+          <span>Leave a message — I’ll respond as soon as possible.</span>
+        </div>
+        <span>Email: clinic@example.com</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" placeholder="Type your name..." />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" placeholder="example@mail.com" />
+        </div>
+        <div class="field full">
+          <label>Message</label>
+          <textarea placeholder="Write your message here..."></textarea>
+        </div>
+      </div>
+
+      <div class="send">
+        <button class="btn" type="button" onclick="alert('Message sent 🐾 (Demo)')">Send Message</button>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Mariam Nadirashvili • Veterinary Portfolio
+    </footer>
+
+  </div>
+</body>
+</html>
